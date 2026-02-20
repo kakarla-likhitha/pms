@@ -1,15 +1,15 @@
-package com.paymentsystem;
+package com.zeta;
 
-import com.paymentsystem.dao.implementations.MapUserDAO;
-import com.paymentsystem.models.enums.Role;
-import com.paymentsystem.services.AuthenticationService;
-import com.paymentsystem.services.UserService;
-import com.paymentsystem.models.User;
+import com.zeta.dao.UserDAO;
+import com.zeta.model.enums.Role;
+import com.zeta.services.AuthenticationService;
+import com.zeta.services.UserService;
+import com.zeta.model.User;
 
-public class Main{
+public class MainApp {
     public static void main(String[] args) {
 
-        MapUserDAO userDAO = new MapUserDAO();
+        UserDAO userDAO = new UserDAO();
         UserService userService = new UserService(userDAO);
         AuthenticationService authService = new AuthenticationService(userService);
 

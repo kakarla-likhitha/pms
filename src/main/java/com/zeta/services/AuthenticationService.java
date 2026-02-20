@@ -1,6 +1,6 @@
-package com.paymentsystem.services;
+package com.zeta.services;
 
-import com.paymentsystem.models.User;
+import com.zeta.model.User;
 
 import java.util.HashSet;
 import java.util.Set;

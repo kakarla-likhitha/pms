@@ -1,8 +1,8 @@
-package com.paymentsystem.services;
+package com.zeta.services;
 
-import com.paymentsystem.dao.implementations.MapUserDAO;
-import com.paymentsystem.models.User;
-import com.paymentsystem.models.enums.Role;
+import com.zeta.dao.UserDAO;
+import com.zeta.model.User;
+import com.zeta.model.enums.Role;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
@@ -14,14 +14,14 @@ class AuthenticationServiceTest {
 
     @BeforeEach
     void setup() {
-        userService = new UserService(new MapUserDAO());
-        userService.registerUser("admin", "admin123", Role.ADMIN);
+        userService = new UserService(new UserDAO());
+        userService.registerUser("admin", "a@Ldmin123", Role.ADMIN);
         authService = new AuthenticationService(userService);
     }
 
     @Test
     void testSuccessfulLogin() {
-        User user = authService.login("admin", "admin123");
+        User user = authService.login("admin", "a@Ldmin123");
         assertNotNull(user);
         assertEquals("admin", user.getUsername());
     }
@@ -34,19 +34,19 @@ class AuthenticationServiceTest {
 
     @Test
     void testLoginFailsForUnknownUser() {
-        User user = authService.login("unknown", "abc123");
+        User user = authService.login("unknown", "aA@bc123");
         assertNull(user);
     }
 
     @Test
     void testSessionValidation() {
-        authService.login("admin", "admin123");
+        authService.login("admin", "a@Ldmin123");
         assertTrue(authService.validateSession("admin"));
     }
 
     @Test
     void testLogoutRemovesSession() {
-        authService.login("admin", "admin123");
+        authService.login("admin", "adm@Nin123");
         authService.logout("admin");
         assertFalse(authService.validateSession("admin"));
     }

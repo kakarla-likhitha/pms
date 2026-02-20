@@ -1,7 +1,7 @@
-package com.paymentsystem.models;
+package com.zeta.model;
 
-import com.paymentsystem.models.enums.Role;
-import com.paymentsystem.utils.UserIdGenerator;
+import com.zeta.model.enums.Role;
+import com.zeta.services.utils.UserIdGenerator;
 
 public class User {
     private final String id;
@@ -10,10 +10,11 @@ public class User {
     private Role role;
 
     public User(String username, String passwordHash, Role role) {
-        this.id = UserIdGenerator.generateId();
+        this.id = UserIdGenerator.generateId(role,username);
         this.username = username;
         this.password = passwordHash;
         this.role = role;
+        System.out.println(id);
     }
 
 
